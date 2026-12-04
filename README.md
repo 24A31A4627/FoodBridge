@@ -1,121 +1,153 @@
-# 🌿 FoodBridge — AI-Powered Smart Food Rescue Platform
+# 🌿 FoodBridge – Smart Food Rescue Platform
 
-## Project Structure
-```
-foodbridge/
-├── backend/                  # Node.js + Express API
-│   ├── config/db.js          # MongoDB connection
-│   ├── controllers/          # Business logic
-│   │   ├── authController.js # Register, login, profile
-│   │   └── foodController.js # CRUD, matching, stats
-│   ├── middleware/auth.js    # JWT protect + role guard
-│   ├── models/
-│   │   ├── User.js           # User + trust score + badges
-│   │   └── FoodPost.js       # Food post + freshness logic
-│   ├── routes/               # auth, food, users
-│   ├── server.js             # Express entry point
-│   └── .env.example          # Copy to .env and fill in
+**Connecting food donors with NGOs to reduce food waste and support communities in need.**
+
+FoodBridge is a web-based food rescue platform designed to connect restaurants, individuals, and food donors with NGOs and volunteers. It helps manage surplus food donations and makes food distribution more organized and accessible.
+
+## 🚀 Live Demo
+
+- **Frontend:** https://foodbridge-frontend-jgzo.onrender.com
+- **Backend API:** https://foodbridge-sa1r.onrender.com
+- **Food Posts API:** https://foodbridge-sa1r.onrender.com/api/food
+
+## ✨ Key Features
+
+- **User Authentication:** Secure registration and login using JWT authentication.
+- **Role-Based Access:** Separate roles for Donors, NGOs, Volunteers, and Admins.
+- **Food Donation Management:** Donors can create and manage food donation posts.
+- **Food Listing:** Browse and filter available food donations.
+- **Smart NGO Matching:** Matching logic based on distance and trust scores.
+- **Freshness Tracking:** Food freshness monitoring with a live timer.
+- **Trust Score System:** User trust scores and achievement badges.
+- **REST API:** Backend APIs for authentication and food management.
+
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, HTML, CSS, JavaScript |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas |
+| Authentication | JSON Web Token (JWT) |
+| API | REST API |
+| Deployment | Render |
+| Version Control | Git & GitHub |
+
+## 📁 Project Structure
+
+```text
+FoodBridge/
 │
-└── frontend/                 # React app
-    └── src/
-        ├── context/AuthContext.js  # Global auth state
-        ├── styles/global.css       # Design tokens + utilities
-        ├── components/layout/      # Navbar
-        └── pages/
-            ├── Login.js        # Sign in
-            ├── Register.js     # Sign up with role select
-            ├── Dashboard.js    # Stats + recent posts
-            ├── FoodList.js     # Browse + filter posts
-            └── PostFood.js     # Donate food form + live freshness
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── package.json
+│   └── server.js
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── styles/
+│   │   ├── App.js
+│   │   └── index.js
+│   └── package.json
+│
+└── README.md
 ```
 
----
+## ⚙️ Installation and Setup
 
-## 🚀 Setup Instructions
+### 1. Clone the Repository
 
-### 1. Backend
+```bash
+git clone https://github.com/24A31A4627/FoodBridge.git
+cd FoodBridge
+```
+
+### 2. Backend Setup
 
 ```bash
 cd backend
-cp .env.example .env
-# Fill in MONGO_URI and JWT_SECRET in .env
-
 npm install
-mkdir uploads        # for image uploads
-npm run dev          # starts on http://localhost:5000
 ```
 
-### 2. Frontend
+Create a `.env` file inside the backend folder:
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+```
+
+Start the backend:
+
+```bash
+npm start
+```
+
+### 3. Frontend Setup
+
+Open another terminal:
 
 ```bash
 cd frontend
 npm install
-npm start            # starts on http://localhost:3000
 ```
 
-> The frontend proxies `/api/*` to `http://localhost:5000` (set in package.json)
+Create a `.env` file inside the frontend folder:
+
+```env
+REACT_APP_API_URL=http://localhost:5000
+```
+
+Start the frontend:
+
+```bash
+npm start
+```
+
+The frontend will run locally at `http://localhost:3000`.
+
+**Note:** Never commit `.env` files, database passwords, or secret keys to GitHub.
+
+## ☁️ Deployment
+
+FoodBridge is deployed using Render.
+
+- **Backend:** Render Web Service
+- **Frontend:** Render Static Site
+- **Database:** MongoDB Atlas
+
+The frontend communicates with the deployed backend through the configured API URL.
+
+## 🔮 Future Enhancements
+
+- Google Maps integration for location-based food discovery.
+- Interactive food donation heatmaps.
+- Complete food pickup and delivery workflow.
+- Real-time notifications for donors and NGOs.
+- Enhanced analytics and reporting dashboard.
+
+## 🎯 Project Objective
+
+The main objective of FoodBridge is to reduce food wastage by creating a connection between food donors and organizations that distribute food to people in need.
+
+By using web technologies and smart matching logic, FoodBridge aims to make food donation and distribution more efficient, transparent, and accessible.
+
+## 👩‍💻 Developed By
+
+**Punyamanthula Vineetha Satya**
+
+B.Tech – Computer Science and Engineering
+
+GitHub: https://github.com/24A31A4627
 
 ---
 
-## 🌐 API Endpoints
-
-### Auth
-| Method | Route | Description |
-|--------|-------|-------------|
-| POST | `/api/auth/register` | Register new user |
-| POST | `/api/auth/login` | Login → JWT token |
-| GET  | `/api/auth/me` | Get current user |
-| PUT  | `/api/auth/updateprofile` | Update name/phone |
-
-### Food Posts
-| Method | Route | Description |
-|--------|-------|-------------|
-| GET  | `/api/food` | List posts (filter: status, foodType, priority) |
-| GET  | `/api/food/stats/summary` | Global stats |
-| GET  | `/api/food/:id` | Single post |
-| POST | `/api/food` | Create post (donor only) |
-| PUT  | `/api/food/:id` | Update post |
-| DELETE | `/api/food/:id` | Delete post |
-| GET  | `/api/food/:id/nearby-ngos` | Ranked NGOs by distance + trust |
-| PUT  | `/api/food/:id/assign/:ngoId` | Assign NGO |
-| PUT  | `/api/food/:id/pickup` | Confirm pickup |
-
----
-
-## 🔑 User Roles
-- **donor** — Can post food, view dashboard
-- **ngo** — Can browse posts, confirm pickups
-- **volunteer** — Can confirm pickups
-- **admin** — Full access
-
-## 📊 Trust Score Formula
-- +10 per successful pickup
-- -5 per failed pickup
-- +5 for account verification
-- ≥3 failed pickups → account restricted
-
-## 🏆 Badges
-- 🌱 **Saver** — 10+ meals saved
-- 🦸 **Hero** — 100+ meals saved
-- ⚔️ **Hunger Warrior** — 500+ meals saved
-
----
-
-## ✅ Week 1 — DONE
-- [x] Backend scaffold (Express + MongoDB)
-- [x] User model (roles, trust score, badges)
-- [x] FoodPost model (freshness, priority, servings calc)
-- [x] JWT authentication (register, login, protect)
-- [x] Food CRUD API + smart matching endpoints
-- [x] React frontend scaffold
-- [x] Auth Context (global state)
-- [x] Login + Register pages
-- [x] Dashboard (stats + recent posts)
-- [x] Food listing with filters
-- [x] Post Food form with live freshness timer
-
-## 🔜 Week 2 — Next
-- [ ] Google Maps integration
-- [ ] Interactive heatmap
-- [ ] Pickup workflow UI
-- [ ] NGO dashboard view
+**🌱 FoodBridge – Share Food, Spread Hope, Reduce Waste!**
